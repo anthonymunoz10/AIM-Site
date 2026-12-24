@@ -245,7 +245,7 @@ h1, h2, h3 {
 ---------------------------------------------------------------- */
 .hdd-track { --hdd-sky: #34383b; }
 :root[data-theme="light"] .hdd-track { --hdd-sky: #dfeaf0; }
-.hdd-track.is-pinned { height: 420vh; }
+.hdd-track.is-pinned { height: 500vh; }
 .hdd-stage { padding: 28px 0; }
 .hdd-track.is-pinned .hdd-stage {
   position: sticky;
@@ -265,7 +265,7 @@ h1, h2, h3 {
 :root[data-theme="light"] .hdd-frame { border-color: var(--lt-line); }
 .hdd-frame svg { display: block; width: 100%; height: 100%; }
 .hdd-track:not(.is-pinned) .hdd-frame { flex: none; height: min(58vw, 460px); min-height: 230px; }
-.hdd-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hdd-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .hdd-bars button { position: relative; height: 28px; cursor: pointer; margin: -8px 0; }
 .hdd-bars button::before,
 .hdd-bars button::after {
@@ -289,8 +289,9 @@ h1, h2, h3 {
 .hdd-steps li.is-on { opacity: 1; }
 .hdd-steps h3 { font-size: 1.125rem; line-height: 1.3; }
 .hdd-steps p { margin-top: 4px; font-size: 0.9rem; line-height: 1.5; font-weight: 600; }
-@media (min-width: 900px) {
-  .hdd-steps { grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
+@media (min-width: 1000px) {
+  .hdd-steps { grid-template-columns: repeat(5, 1fr); gap: 10px 10px; }
+  .hdd-steps li { padding-right: 10px; }
   .hdd-steps li { grid-area: auto; opacity: 0.6; }
 }
 /* short and wide (laptops, open foldable, phone on its side): drawing left, text right */

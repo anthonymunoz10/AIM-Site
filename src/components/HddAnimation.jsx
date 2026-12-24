@@ -1,10 +1,10 @@
 // src/components/HddAnimation.jsx
 //
 // "How a directional bore works": a drawn cross-section that plays as the
-// visitor scrolls (pilot bore -> reaming -> pullback -> done).
+// visitor scrolls (pilot bore -> reaming -> shoot back -> pullback -> done).
 // - Pinned while it plays, on every screen shape (short, wide screens such as an
 //   open foldable get a side-by-side layout in index.css). Reduced-motion
-//   visitors get the same drawing un-pinned, with the four steps as buttons.
+//   visitors get the same drawing un-pinned, with the steps as buttons.
 // - Folding or unfolding mid-animation keeps the visitor's place.
 // - On narrow screens the "camera" follows the work instead of shrinking it.
 // - Scroll frames write straight to the SVG, so React only re-renders when
@@ -18,11 +18,15 @@ const STEPS = [
   },
   {
     title: "Reaming",
-    text: "On the far side, the drill head is swapped for a reamer. It is pulled back to widen the hole while drilling fluid supports the bore and carries out cuttings.",
+    text: "On the far side, the drill head is swapped for a reamer. The rig pulls it back to widen the hole while drilling fluid supports the bore and carries out cuttings.",
+  },
+  {
+    title: "Shoot back",
+    text: "Once the reamer is out at the rig, the drill rods are pushed back through the widened hole to the far side.",
   },
   {
     title: "Pullback",
-    text: "The new pipe is connected on the far side, then the rig pulls it back through the finished hole.",
+    text: "The new pipe is connected to the rods on the far side, then the rig pulls it back through the hole.",
   },
   {
     title: "Pipe in place",
@@ -31,11 +35,14 @@ const STEPS = [
 ];
 
 // where each step starts and ends along the scroll (0-1)
-const PILOT = [0.03, 0.32];
-const REAM = [0.37, 0.58];
-const PULL = [0.63, 0.88];
+const PILOT = [0.03, 0.26];
+const REAM = [0.3, 0.47];
+const SHOOT = [0.51, 0.65];
+const HOOK = [0.66, 0.69]; // pipe is brought up and connected to the rods
+const PULL = [0.7, 0.88];
 const DONE = [0.9, 0.97];
-const STOPS = [0.24, 0.48, 0.77, 1]; // where a step button jumps to
+const EDGES = [0, 0.28, 0.49, 0.655, 0.89, 0.97]; // step boundaries
+const STOPS = [0.2, 0.385, 0.59, 0.79, 1]; // where a step button jumps to
 
 const W = 1240;
 const H = 600;
@@ -44,7 +51,7 @@ const FULL = `${BORE} C1040 206 1070 206 1110 211 L2400 211`;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const part = (p, [a, b]) => clamp((p - a) / (b - a));
-const stepFor = (p) => (p < 0.345 ? 0 : p < 0.605 ? 1 : p < 0.89 ? 2 : 3);
+const stepFor = (p) => EDGES.slice(1, STEPS.length).filter((e) => p >= e).length;
 
 function Label({ x, y, children, w }) {
   return (
@@ -137,27 +144,33 @@ export default function HddAnimation() {
     draw.current = (p) => {
       const pilot = part(p, PILOT);
       const ream = part(p, REAM);
+      const shoot = part(p, SHOOT);
+      const hook = part(p, HOOK);
       const pull = part(p, PULL);
       const done = part(p, DONE);
 
       const head = boreLen * pilot;
       const reamAt = boreLen * (1 - ream);
-      const leadAt = pull > 0 ? boreLen * (1 - pull) : waiting;
+      const leadAt = pull > 0 ? boreLen * (1 - pull) : waiting + (boreLen - waiting) * hook;
+      // rods: out with the pilot, back in with the reamer, out again, then in with the pipe
+      const rodEnd = pull > 0 ? leadAt : shoot > 0 ? boreLen * shoot : ream > 0 ? reamAt : head;
 
       span(n.hole, 44 * done, head - 44 * done);
       // at the finish both ends are trimmed and buried
       const trim = 44 * done;
       span(n.wide, (ream > 0 ? reamAt : boreLen) + trim, boreLen - trim);
-      span(n.rod, 0, pull > 0 ? leadAt : head);
+      span(n.rod, 0, rodEnd);
       const tail = leadAt + pipeLen - (pipeLen - boreLen) * done - trim;
       span(n.pipe, leadAt + trim, tail);
       span(n.shine, leadAt + trim, tail);
 
       place(n.bit, head);
       show(n.bit, p < REAM[0] - 0.02 ? 1 : 0);
-      place(n.reamer, pull > 0 ? Math.max(0, leadAt - 16) : reamAt);
-      const reaming = p >= REAM[0] - 0.02 && ream < 1;
-      show(n.reamer, reaming || (pull > 0 && pull < 1) ? 1 : 0);
+      place(n.reamer, hook > 0 ? Math.max(0, leadAt - 16) : reamAt);
+      const reaming = p >= REAM[0] - 0.02 && shoot === 0 ? 1 - part(p, [REAM[1] + 0.01, SHOOT[0]]) : 0;
+      show(n.reamer, hook > 0 ? (pull < 1 ? hook : 0) : reaming);
+      place(n.nose, rodEnd);
+      show(n.nose, shoot > 0 ? 1 - hook : 0);
 
       // locator walks above the drill head
       const hp = at(head);
@@ -169,9 +182,10 @@ export default function HddAnimation() {
       show(n.locator, Math.min(offRoad, 1 - part(p, [PILOT[1], PILOT[1] + 0.03])));
 
       // carriage strokes along the rig while it works
-      const work = pilot < 1 ? pilot * 7 : ream < 1 ? ream * 6 : pull * 7;
+      const pushing = ream === 0 || shoot > 0 && pull === 0;
+      const work = pull > 0 ? pull * 7 : shoot > 0 ? shoot * 7 : ream > 0 ? ream * 6 : pilot * 7;
       const f = work % 1;
-      n.carriage.setAttribute("transform", `translate(${pilot < 1 ? -150 + f * 110 : -40 - f * 110} 0)`);
+      n.carriage.setAttribute("transform", `translate(${pushing ? -150 + f * 110 : -40 - f * 110} 0)`);
 
       show(n.rig, 1 - done);
       show(n.pits, 1 - done);
@@ -182,18 +196,14 @@ export default function HddAnimation() {
       const a = box.w / box.h;
       const vw = Math.min(W, H * a);
       const vh = vw / a;
-      let focus = pilot < 1 ? hp.x : ream > 0 && ream < 1 ? at(reamAt).x : pull > 0 ? at(leadAt).x : ream >= 1 ? 210 : 1000;
-      // glide from the rig back to the pipe between reaming and pullback, then centre for the finish
-      const glide = part(p, [REAM[1], PULL[0]]);
-      if (ream >= 1 && pull === 0) focus = 210 + (1000 - 210) * glide;
+      let focus = pull > 0 ? at(leadAt).x : at(clamp(rodEnd, 0, boreLen)).x;
       if (done > 0) focus = 210 + (610 - 210) * done;
       const x = clamp(focus - vw / 2, 0, W - vw);
       svg.setAttribute("viewBox", `${x} ${(H - vh) * 0.55} ${vw} ${vh}`);
 
       const bars = n.bars?.children || [];
-      const spans = [[0, 0.345], [0.345, 0.605], [0.605, 0.89], [0.89, 0.97]];
       for (let i = 0; i < bars.length; i++) {
-        bars[i].style.setProperty("--fill", part(p, spans[i]));
+        bars[i].style.setProperty("--fill", part(p, [EDGES[i], EDGES[i + 1]]));
       }
       setStep(stepFor(p));
     };
@@ -344,6 +354,9 @@ export default function HddAnimation() {
 
               <g ref={set("bit")}>
                 <path d="M-20 -8 H4 L20 5 L4 9 H-20 Z" fill="#F08A00" />
+              </g>
+              <g ref={set("nose")} opacity="0">
+                <path d="M-14 -8 H4 L16 0 L4 8 H-14 Z" fill="#f4f1e8" stroke="#1f1e1d" strokeWidth="2.5" />
               </g>
               <g ref={set("reamer")}>
                 <path d="M-24 -5 L-6 -19 H12 L20 -12 V12 L12 19 H-6 L-24 5 Z" fill="#F08A00" />
