@@ -224,6 +224,16 @@ export const handler = async (event) => {
     return { statusCode: 200, body: "Ignored" };
   }
 
+  // Bots sometimes post the form completely empty. Nothing to follow up on,
+  // so skip the email (Netlify still keeps the entry).
+  const data = payload.data || {};
+  const filled = ["name", "phone", "email", "address", "location", "message"].some((k) =>
+    String(data[k] ?? "").trim()
+  );
+  if (!filled && !FILE_FIELDS.some((k) => fileUrl(data[k]))) {
+    return { statusCode: 200, body: "Empty submission" };
+  }
+
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
   if (!user || !pass) {

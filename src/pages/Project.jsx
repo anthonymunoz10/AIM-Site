@@ -110,7 +110,7 @@ function VideoSection({ project }) {
                 controls
                 playsInline
                 preload="metadata"
-                poster={project.poster || "/img/video-poster.webp"}
+                poster={project.poster}
                 src={project.videoSrc}
               />
             </div>
