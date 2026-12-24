@@ -241,8 +241,8 @@ export default function Services() {
             <Container>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2 px-1">
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--ink)]">{g.title}</h2>
-                  <p className="mt-1 text-sm font-semibold text-black/60 max-w-[70ch]">{g.sub}</p>
+                  <h2 className="text-2xl md:text-3xl font-extrabold on-page-title">{g.title}</h2>
+                  <p className="mt-1 text-sm font-semibold on-page-text max-w-[70ch]">{g.sub}</p>
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -250,7 +250,7 @@ export default function Services() {
                   <Link
                     key={p.slug}
                     to={p.path}
-                    className="group overflow-hidden rounded-[22px] border border-black/10 bg-white shadow-[0_14px_50px_rgba(0,0,0,0.10)] hover:border-[var(--brand-orange)] transition"
+                    className="site-card site-card-link group overflow-hidden rounded-[22px] border border-black/10 bg-white hover:border-[var(--brand-orange)]"
                   >
                     {p.cardImage ? (
                       <figure className="relative overflow-hidden">
@@ -259,7 +259,7 @@ export default function Services() {
                           alt={p.imageAlt || `${p.nav} by AIM`}
                           loading="lazy"
                           decoding="async"
-                          className="h-28 sm:h-32 w-full object-cover group-hover:scale-[1.03] transition duration-500"
+                          className="h-28 sm:h-32 w-full object-cover"
                         />
                         {p.imageCredit && (
                           <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold text-white/85 backdrop-blur">
@@ -286,7 +286,7 @@ export default function Services() {
                 ))}
               </div>
               {g.key === "interiors" && (
-                <p className="mt-4 px-1 text-sm font-semibold text-black/60">
+                <p className="mt-4 px-1 text-sm font-semibold on-page-text">
                   General contractors: licensing and insurance documents are available for prequalification.{" "}
                   <a href="/contact" className="font-extrabold text-[var(--brand-orange)] hover:opacity-80">
                     Request a quote or send plans →

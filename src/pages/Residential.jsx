@@ -513,7 +513,7 @@ export default function Residential() {
             {SERVICES.map((s) => (
               <div
                 key={s.key}
-                className="overflow-hidden rounded-[22px] border border-black/10 bg-white shadow-[0_14px_50px_rgba(0,0,0,0.08)]"
+                className={`site-card ${s.page ? "site-card-link" : ""} relative overflow-hidden rounded-[22px] border border-black/10 bg-white`}
               >
                 {s.img && (
                   <figure className="relative">
@@ -536,7 +536,7 @@ export default function Residential() {
                 {s.page && (
                   <Link
                     to={s.page}
-                    className="mt-4 inline-flex text-sm font-extrabold uppercase tracking-wider text-[var(--brand-orange)] hover:opacity-80 transition"
+                    className="mt-4 inline-flex text-sm font-extrabold uppercase tracking-wider text-[var(--brand-orange)] after:absolute after:inset-0 after:content-['']"
                   >
                     Learn more →
                   </Link>

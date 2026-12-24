@@ -288,14 +288,14 @@ export default function ServicePage() {
                 <a
                   key={pr.id}
                   href={`/project?id=${pr.id}`}
-                  className="group block rounded-[22px] overflow-hidden border border-black/10 bg-white shadow-[0_14px_50px_rgba(0,0,0,0.10)] hover:border-[var(--brand-orange)] transition"
+                  className="site-card site-card-link group block rounded-[22px] overflow-hidden border border-black/10 bg-white hover:border-[var(--brand-orange)]"
                 >
                   <div className="aspect-[16/10] bg-[var(--ink)] overflow-hidden">
                     <img
                       src={thumb(pr.img)}
                       alt={pr.title}
                       loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="p-4">
