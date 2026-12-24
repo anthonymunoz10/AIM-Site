@@ -12,6 +12,7 @@ import { SERVICE_PAGES, getServicePage } from "../data/servicePages.js";
 import { LICENSES } from "../data/licenses.js";
 import { PROJECTS } from "../data/projects.js";
 import { thumb } from "../lib/img.js";
+import HddAnimation from "../components/HddAnimation";
 
 const SITE = "https://aimconstructionmgt.com";
 
@@ -61,7 +62,7 @@ function PageShell({ children }) {
           <div className="absolute inset-0 bg-black" />
           <div className="absolute inset-0 [background:radial-gradient(900px_520px_at_20%_30%,rgba(233,151,19,0.22),transparent_62%)]" />
         </div>
-        <div className="relative z-10 overflow-hidden rounded-b-[56px] bg-[var(--sand)] shadow-[0_70px_180px_rgba(0,0,0,0.35)]">
+        <div className="relative z-10 overflow-clip rounded-b-[56px] bg-[var(--sand)] shadow-[0_70px_180px_rgba(0,0,0,0.35)]">
           <div className="relative">{children}</div>
         </div>
         <Footer />
@@ -256,6 +257,9 @@ export default function ServicePage() {
             </div>
           </div>
         </FloatSection>
+
+        {/* scroll-driven explainer; needs overflow-clip (not hidden) above for sticky */}
+        {page.slug === "directional-drilling" && <HddAnimation />}
 
         {/* Why AIM */}
         <FloatSection tone="dark">
