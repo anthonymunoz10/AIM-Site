@@ -210,3 +210,32 @@ h1, h2, h3 {
   box-shadow: none !important;
   border: 0 !important;
 }
+
+/* ---------------------------------------------------------------
+   Cards: soft resting shadow; cards that are links lift slightly on
+   hover. Only for devices with a real pointer, so taps on phones
+   don't leave a card stuck in its hover state.
+---------------------------------------------------------------- */
+.site-card {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+}
+.site-card-link {
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-card-link:hover {
+    box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.16);
+    transform: scale(1.01);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-card-link { transition: none; }
+  .site-card-link:hover { transform: none; }
+}
+
+/* Text that sits straight on the page background (not on a card):
+   light on the charcoal page, dark on the ivory page. */
+.on-page-title { color: #fff; }
+.on-page-text { color: rgba(255, 255, 255, 0.72); }
+:root[data-theme="light"] .on-page-title { color: var(--lt-text); }
+:root[data-theme="light"] .on-page-text { color: var(--lt-muted); }

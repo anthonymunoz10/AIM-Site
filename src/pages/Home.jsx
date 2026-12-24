@@ -421,13 +421,13 @@ function HomeContent() {
                   <a
                     key={x.title}
                     href={x.href}
-                    className="group rounded-[22px] overflow-hidden border border-black/10 shadow-[0_18px_60px_rgba(0,0,0,0.16)] bg-white block"
+                    className="site-card site-card-link group rounded-[22px] overflow-hidden border border-black/10 bg-white block"
                   >
                     <div className="h-40 sm:h-48 md:h-56 overflow-hidden">
                       <img loading="lazy" decoding="async"
                         src={x.img}
                         alt={x.title}
-                        className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
+                        className="h-full w-full object-cover"
                       />
                     </div>
                     <div className="p-6">
@@ -548,7 +548,7 @@ function HomeContent() {
                 ].map((c) => (
                   <div
                     key={c.title}
-                    className="rounded-[22px] overflow-hidden border border-black/10 shadow-[0_18px_60px_rgba(0,0,0,0.16)] bg-white"
+                    className="site-card rounded-[22px] overflow-hidden border border-black/10 bg-white"
                   >
                     <div className="h-36 sm:h-44 md:h-52">
                       <img loading="lazy" decoding="async" src={c.img} alt={c.title} className="h-full w-full object-cover" />

@@ -297,13 +297,13 @@ export default function Projects() {
                 <a
                   key={p.id}
                   href={`/project?id=${p.id}`}
-                  className="group rounded-[22px] overflow-hidden border border-black/10 shadow-[0_18px_60px_rgba(0,0,0,0.16)] bg-white block"
+                  className="site-card site-card-link group rounded-[22px] overflow-hidden border border-black/10 bg-white block"
                 >
                   <div className="relative h-40 sm:h-48 md:h-56 overflow-hidden">
                     <img
                       src={thumb(p.img)}
                       alt={p.title}
-                      className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
+                      className="h-full w-full object-cover"
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {

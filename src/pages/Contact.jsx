@@ -695,7 +695,7 @@ useHead({
               <div className="mt-6 grid gap-4 min-w-0 max-w-full">
                 <a
                   href={emailHref}
-                  className="group w-full max-w-full min-w-0 overflow-hidden rounded-[22px] border border-black/10 bg-white p-5 shadow-[0_14px_50px_rgba(0,0,0,0.10)] hover:shadow-[0_22px_70px_rgba(0,0,0,0.14)] transition hover:-translate-y-0.5"
+                  className="site-card site-card-link group w-full max-w-full min-w-0 overflow-hidden rounded-[22px] border border-black/10 bg-white p-5"
                 >
                   {/* ✅ grid w/ minmax(0,1fr) ensures left column can shrink */}
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 min-w-0 w-full">
