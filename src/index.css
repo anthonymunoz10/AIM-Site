@@ -241,7 +241,7 @@ h1, h2, h3 {
 :root[data-theme="light"] .on-page-text { color: var(--lt-muted); }
 
 /* ---------------------------------------------------------------
-   Directional bore animation (src/components/HddAnimation.jsx)
+   Scroll-driven drawings (src/components/ScrollScene.jsx)
 ---------------------------------------------------------------- */
 .hdd-track { --hdd-sky: #34383b; }
 :root[data-theme="light"] .hdd-track { --hdd-sky: #dfeaf0; }
