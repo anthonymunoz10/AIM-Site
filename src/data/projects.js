@@ -36,7 +36,7 @@ export const PROJECTS = [
     location: "Belle Glade, FL",
     year: "2024",
     category: "Infrastructure",
-    img: "/img/video-poster.webp",     
+    img: "https://i.ytimg.com/vi/AI4wnddU-CU/hqdefault.jpg", // video-only project: YouTube still
     youtubeId: "AI4wnddU-CU",
     gallery: [],                       
   },
