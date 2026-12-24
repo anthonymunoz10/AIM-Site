@@ -245,7 +245,7 @@ h1, h2, h3 {
 ---------------------------------------------------------------- */
 .hdd-track { --hdd-sky: #34383b; }
 :root[data-theme="light"] .hdd-track { --hdd-sky: #dfeaf0; }
-.hdd-track.is-pinned { height: 420vh; }
+.hdd-track.is-pinned { height: 500vh; }
 .hdd-stage { padding: 28px 0; }
 .hdd-track.is-pinned .hdd-stage {
   position: sticky;
@@ -265,7 +265,7 @@ h1, h2, h3 {
 :root[data-theme="light"] .hdd-frame { border-color: var(--lt-line); }
 .hdd-frame svg { display: block; width: 100%; height: 100%; }
 .hdd-track:not(.is-pinned) .hdd-frame { flex: none; height: min(58vw, 460px); min-height: 230px; }
-.hdd-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hdd-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .hdd-bars button { position: relative; height: 28px; cursor: pointer; margin: -8px 0; }
 .hdd-bars button::before,
 .hdd-bars button::after {
@@ -289,7 +289,39 @@ h1, h2, h3 {
 .hdd-steps li.is-on { opacity: 1; }
 .hdd-steps h3 { font-size: 1.125rem; line-height: 1.3; }
 .hdd-steps p { margin-top: 4px; font-size: 0.9rem; line-height: 1.5; font-weight: 600; }
-@media (min-width: 900px) {
-  .hdd-steps { grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
+@media (min-width: 1000px) {
+  .hdd-steps { grid-template-columns: repeat(5, 1fr); gap: 10px 10px; }
+  .hdd-steps li { padding-right: 10px; }
   .hdd-steps li { grid-area: auto; opacity: 0.6; }
+}
+/* short and wide (laptops, open foldable, phone on its side): drawing left, text right */
+@media (max-height: 760px) and (min-width: 700px) {
+  .hdd-track.is-pinned .hdd-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+  .hdd-track.is-pinned .hdd-inner > h2 { grid-area: 1 / 2; font-size: 1.35rem; line-height: 1.2; }
+  .hdd-track.is-pinned .hdd-frame { grid-area: 1 / 1 / 4 / 2; }
+  .hdd-track.is-pinned .hdd-bars { grid-area: 2 / 2; gap: 6px; margin-top: 8px; }
+  .hdd-track.is-pinned .hdd-steps { grid-area: 3 / 2; display: grid; grid-template-columns: 1fr; align-content: start; }
+  .hdd-track.is-pinned .hdd-steps li { grid-area: 1 / 1; opacity: 0; }
+  .hdd-track.is-pinned .hdd-steps li.is-on { opacity: 1; }
+}
+@media (max-height: 640px) {
+  .hdd-track.is-pinned .hdd-stage { padding-bottom: 14px; }
+}
+@media (max-height: 460px) and (min-width: 700px) {
+  .hdd-track.is-pinned .hdd-inner > h2 { font-size: 1.1rem; }
+  .hdd-steps p { font-size: 0.8rem; line-height: 1.4; }
+}
+/* large and ultrawide monitors: wider drawing, never taller than its scene */
+@media (min-width: 1600px) and (min-height: 860px) {
+  .hdd-track.is-pinned .hdd-inner {
+    --hdd-w: min(92vw, 1720px, max(1200px, (100vh - 355px) * 2.05));
+    max-width: var(--hdd-w);
+    justify-content: center;
+  }
+  .hdd-track.is-pinned .hdd-frame { max-height: calc(var(--hdd-w) * 0.49); }
 }
