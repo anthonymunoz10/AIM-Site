@@ -293,3 +293,25 @@ h1, h2, h3 {
   .hdd-steps { grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
   .hdd-steps li { grid-area: auto; opacity: 0.6; }
 }
+/* short and wide (open foldable, phone on its side): drawing left, text right */
+@media (max-height: 640px) and (min-width: 700px) {
+  .hdd-track.is-pinned .hdd-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+  .hdd-track.is-pinned .hdd-inner > h2 { grid-area: 1 / 2; font-size: 1.35rem; line-height: 1.2; }
+  .hdd-track.is-pinned .hdd-frame { grid-area: 1 / 1 / 4 / 2; }
+  .hdd-track.is-pinned .hdd-bars { grid-area: 2 / 2; gap: 6px; margin-top: 8px; }
+  .hdd-track.is-pinned .hdd-steps { grid-area: 3 / 2; display: grid; grid-template-columns: 1fr; align-content: start; }
+  .hdd-track.is-pinned .hdd-steps li { grid-area: 1 / 1; opacity: 0; }
+  .hdd-track.is-pinned .hdd-steps li.is-on { opacity: 1; }
+}
+@media (max-height: 640px) {
+  .hdd-track.is-pinned .hdd-stage { padding-bottom: 14px; }
+}
+@media (max-height: 460px) and (min-width: 700px) {
+  .hdd-track.is-pinned .hdd-inner > h2 { font-size: 1.1rem; }
+  .hdd-steps p { font-size: 0.8rem; line-height: 1.4; }
+}

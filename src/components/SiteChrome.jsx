@@ -462,19 +462,19 @@ export function Nav() {
                 : "border-white/10 bg-black/25 backdrop-blur-md",
             ].join(" ")}
           >
-            <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-6 lg:py-4">
-              <Link to="/" className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-3 px-4 py-3 max-[849px]:gap-2 max-[849px]:px-3 lg:px-6 lg:py-4">
+              <Link to="/" className="flex shrink-0 items-center gap-3">
                 <img
                   src="/img/logo.webp"
                   alt="Aim Construction"
-                  className="h-9 w-auto lg:h-11"
+                  className="h-9 w-auto max-[849px]:h-8 lg:h-11"
                 />
               </Link>
 
               <SideSwitch />
 
               {/* tighter spacing between 768-1024px (unfolded iPhone Duo sideways, small tablets) */}
-              <div className="flex items-center gap-4 whitespace-nowrap text-[11px] uppercase tracking-[0.1em] font-semibold text-white/85 lg:gap-8 lg:text-xs lg:tracking-[0.18em]">
+              <div className="flex items-center gap-4 whitespace-nowrap text-[11px] uppercase tracking-[0.1em] max-[849px]:gap-2.5 max-[849px]:tracking-[0.03em] font-semibold text-white/85 lg:gap-5 lg:text-xs lg:tracking-[0.12em] xl:gap-8 xl:tracking-[0.18em]">
                 <Link className="hover:text-[var(--brand-orange)]" to="/about">
                   Who We Are
                 </Link>

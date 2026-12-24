@@ -2,8 +2,10 @@
 //
 // "How a directional bore works": a drawn cross-section that plays as the
 // visitor scrolls (pilot bore -> reaming -> pullback -> done).
-// - Pinned while it plays. Reduced-motion visitors and very short screens get
-//   the same drawing un-pinned, with the four steps as buttons.
+// - Pinned while it plays, on every screen shape (short, wide screens such as an
+//   open foldable get a side-by-side layout in index.css). Reduced-motion
+//   visitors get the same drawing un-pinned, with the four steps as buttons.
+// - Folding or unfolding mid-animation keeps the visitor's place.
 // - On narrow screens the "camera" follows the work instead of shrinking it.
 // - Scroll frames write straight to the SVG, so React only re-renders when
 //   the step changes.
@@ -97,9 +99,9 @@ export default function HddAnimation() {
     el.current[name] = node;
   };
 
-  // pin only when motion is welcome and the screen is tall enough
+  // pin unless the visitor asked for reduced motion
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 560px)");
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const sync = () => setPinned(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -198,9 +200,28 @@ export default function HddAnimation() {
 
     let raf = 0;
     let cur = null;
+    let lastW = window.innerWidth;
+    let hold = null;
+    let holdUntil = 0;
     const target = () => {
       if (!pinned) return manual.current;
       const r = trackRef.current.getBoundingClientRect();
+      if (window.innerWidth !== lastW) {
+        // folded, unfolded or rotated: the page changed height, so return to the same point
+        // (held briefly, because the browser keeps re-laying out during the change)
+        lastW = window.innerWidth;
+        if (cur > 0 && cur < 1) {
+          hold = cur;
+          holdUntil = performance.now() + 600;
+        }
+      }
+      if (hold !== null) {
+        const back = r.top + window.scrollY + hold * (r.height - window.innerHeight);
+        if (Math.abs(back - window.scrollY) > 1) window.scrollTo({ top: back, behavior: "instant" });
+        const v = hold;
+        if (performance.now() > holdUntil) hold = null;
+        return v;
+      }
       return clamp(-r.top / Math.max(1, r.height - window.innerHeight));
     };
     const tick = () => {
@@ -210,7 +231,7 @@ export default function HddAnimation() {
       cur += (t - cur) * 0.22; // softens jumpy mouse wheels
       if (Math.abs(t - cur) < 0.0006) cur = t;
       draw.current(cur);
-      if (cur !== t) raf = requestAnimationFrame(tick);
+      if (cur !== t || hold !== null) raf = requestAnimationFrame(tick);
     };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(tick);
@@ -222,10 +243,12 @@ export default function HddAnimation() {
     });
     ro.observe(svg);
     window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
     kick();
     return () => {
       ro.disconnect();
       window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
       cancelAnimationFrame(raf);
     };
   }, [pinned]);
