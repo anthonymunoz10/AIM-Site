@@ -239,3 +239,57 @@ h1, h2, h3 {
 .on-page-text { color: rgba(255, 255, 255, 0.72); }
 :root[data-theme="light"] .on-page-title { color: var(--lt-text); }
 :root[data-theme="light"] .on-page-text { color: var(--lt-muted); }
+
+/* ---------------------------------------------------------------
+   Directional bore animation (src/components/HddAnimation.jsx)
+---------------------------------------------------------------- */
+.hdd-track { --hdd-sky: #34383b; }
+:root[data-theme="light"] .hdd-track { --hdd-sky: #dfeaf0; }
+.hdd-track.is-pinned { height: 420vh; }
+.hdd-stage { padding: 28px 0; }
+.hdd-track.is-pinned .hdd-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: calc(max(env(safe-area-inset-top), 14px) + 92px) 0 24px;
+}
+.hdd-inner { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.hdd-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+:root[data-theme="light"] .hdd-frame { border-color: var(--lt-line); }
+.hdd-frame svg { display: block; width: 100%; height: 100%; }
+.hdd-track:not(.is-pinned) .hdd-frame { flex: none; height: min(58vw, 460px); min-height: 230px; }
+.hdd-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hdd-bars button { position: relative; height: 28px; cursor: pointer; margin: -8px 0; }
+.hdd-bars button::before,
+.hdd-bars button::after {
+  content: "";
+  position: absolute;
+  inset: 12px 0;
+  border-radius: 99px;
+  background: rgba(128, 126, 120, 0.4);
+}
+.hdd-bars button::after {
+  background: var(--brand-orange);
+  transform-origin: left;
+  transform: scaleX(var(--fill, 0));
+}
+.hdd-steps { display: grid; }
+.hdd-steps li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hdd-steps li.is-on { opacity: 1; }
+.hdd-steps h3 { font-size: 1.125rem; line-height: 1.3; }
+.hdd-steps p { margin-top: 4px; font-size: 0.9rem; line-height: 1.5; font-weight: 600; }
+@media (min-width: 900px) {
+  .hdd-steps { grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
+  .hdd-steps li { grid-area: auto; opacity: 0.6; }
+}
