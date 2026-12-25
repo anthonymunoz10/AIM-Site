@@ -13,6 +13,7 @@ import { LICENSES } from "../data/licenses.js";
 import { PROJECTS } from "../data/projects.js";
 import { thumb } from "../lib/img.js";
 import HddAnimation from "../components/HddAnimation";
+import DuctbankAnimation from "../components/DuctbankAnimation";
 
 const SITE = "https://aimconstructionmgt.com";
 
@@ -260,6 +261,7 @@ export default function ServicePage() {
 
         {/* scroll-driven explainer; needs overflow-clip (not hidden) above for sticky */}
         {page.slug === "directional-drilling" && <HddAnimation />}
+        {page.slug === "ductbank" && <DuctbankAnimation />}
 
         {/* Why AIM */}
         <FloatSection tone="dark">
