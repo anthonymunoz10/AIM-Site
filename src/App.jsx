@@ -102,7 +102,7 @@ export default function App() {
       window.scrollTo(0, y);
     }, 450);
     return () => clearTimeout(t);
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.key]); // key: tapping the same link again scrolls again
 
   // ✅ Fix “mobile <-> desktop” devtools switch causing weird scroll offsets
   useEffect(() => {

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { getPreferredTheme, setPreferredTheme, isLightReady, THEME_EVENT } from "../lib/theme.js";
 import { LICENSES } from "../data/licenses.js";
-import { sideForPath } from "../lib/side.js";
+import { servicesLink, sideForPath } from "../lib/side.js";
 
 function FooterNavLink({ to, className, children }) {
   const handleClick = () => {
@@ -202,7 +202,7 @@ export function SideSwitch({ size = "md", onNavigate, className = "" }) {
     { key: "commercial", to: "/services", label: "Commercial" },
     { key: "residential", to: "/residential", label: "Residential" },
   ];
-  const pad = size === "lg" ? "px-5 py-3 text-sm" : "px-3.5 py-2 text-[11px] lg:px-4 lg:text-xs";
+  const pad = size === "lg" ? "px-2 py-3 text-sm" : "px-3.5 py-2 text-[11px] lg:px-4 lg:text-xs";
   return (
     <div
       role="navigation"
@@ -237,6 +237,7 @@ export function SideSwitch({ size = "md", onNavigate, className = "" }) {
    MOBILE MENU 
 ---------------------------- */
 export function MobileMenu() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const sheetRef = useRef(null);
   const [sheetH, setSheetH] = useState(0);
@@ -292,6 +293,7 @@ export function MobileMenu() {
 
   const links = [
     { to: "/", label: "Home" },
+    { to: servicesLink(pathname), label: "Services" },
     { to: "/about", label: "Who We Are" },
     { to: "/projects", label: "Projects" },
     { to: "/contact", label: "Contact" },
@@ -366,7 +368,7 @@ export function MobileMenu() {
           >
             <div className="pointer-events-none absolute inset-0 [background:radial-gradient(900px_360px_at_20%_0%,rgba(255,255,255,0.10),transparent_60%)]" />
 
-            <div className="relative flex items-center justify-between gap-4 px-6 py-5 border-b border-white/10">
+            <div className="relative flex items-center justify-between gap-4 px-6 py-5 border-b border-white/10 [@media(max-height:440px)]:py-2">
               <Link
                 to="/"
                 onClick={() => setOpen(false)}
@@ -392,18 +394,18 @@ export function MobileMenu() {
               </div>
             </div>
 
-            <div className="relative px-6 pt-5 pb-1">
+            <div className="relative px-6 pt-5 pb-1 [@media(max-height:440px)]:pt-2">
               <SideSwitch size="lg" onNavigate={() => setOpen(false)} className="w-full [&>a]:flex-1 [&>a]:text-center" />
             </div>
 
             <div className="relative px-6 py-2">
-              <nav className="grid">
+              <nav className="grid [@media(max-height:440px)]:grid-cols-2 [@media(max-height:440px)]:gap-x-10">
                 {links.map((l) => (
                   <Link
-                    key={l.to}
+                    key={l.label}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between py-5 border-b border-white/10 last:border-b-0"
+                    className="group flex items-center justify-between py-[1.05rem] border-b border-white/10 last:border-b-0 [@media(max-height:560px)]:py-3"
                   >
                     <span className="text-white/90 font-extrabold uppercase tracking-[0.14em] text-base">
                       {l.label}
@@ -419,7 +421,7 @@ export function MobileMenu() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="relative w-full flex items-center justify-center gap-2 py-4 border-t border-white/10"
+              className="relative w-full flex items-center justify-center gap-2 py-4 border-t border-white/10 [@media(max-height:440px)]:py-2.5"
               aria-label="Toggle menu"
               aria-expanded={open}
               disabled={hideAtBottom}
@@ -440,6 +442,7 @@ export function MobileMenu() {
    DESKTOP NAV
 ---------------------------- */
 export function Nav() {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -475,6 +478,9 @@ export function Nav() {
 
               {/* tighter spacing between 768-1024px (unfolded iPhone Duo sideways, small tablets) */}
               <div className="flex items-center gap-4 whitespace-nowrap text-[11px] uppercase tracking-[0.1em] max-[849px]:gap-2.5 max-[849px]:tracking-[0.03em] font-semibold text-white/85 lg:gap-5 lg:text-xs lg:tracking-[0.12em] xl:gap-8 xl:tracking-[0.18em]">
+                <Link className="hover:text-[var(--brand-orange)]" to={servicesLink(pathname)}>
+                  Services
+                </Link>
                 <Link className="hover:text-[var(--brand-orange)]" to="/about">
                   Who We Are
                 </Link>
@@ -484,8 +490,9 @@ export function Nav() {
                 >
                   Projects
                 </Link>
+                {/* hidden when tight: the Quote button opens the same page */}
                 <Link
-                  className="hover:text-[var(--brand-orange)]"
+                  className="hover:text-[var(--brand-orange)] max-[909px]:hidden"
                   to="/contact"
                 >
                   Contact
@@ -498,8 +505,8 @@ export function Nav() {
                   to="/contact"
                   className="whitespace-nowrap rounded-full bg-[var(--brand-orange)] px-4 py-2.5 font-bold uppercase tracking-wider text-xs text-white hover:opacity-90 transition lg:px-5"
                 >
-                  <span className="lg:hidden">Quote</span>
-                  <span className="hidden lg:inline">Request a Quote</span>
+                  <span className="min-[1120px]:hidden">Quote</span>
+                  <span className="hidden min-[1120px]:inline">Request a Quote</span>
                 </Link>
               </div>
             </div>

@@ -4,3 +4,9 @@ export function sideForPath(pathname) {
   if (pathname.startsWith("/services")) return "commercial";
   return null;
 }
+
+// Where "Services" in the menu goes: straight to the service list for the side
+// the visitor is on (commercial unless they are on a residential page).
+export function servicesLink(pathname) {
+  return sideForPath(pathname) === "residential" ? "/residential#services" : "/services#underground-services";
+}
