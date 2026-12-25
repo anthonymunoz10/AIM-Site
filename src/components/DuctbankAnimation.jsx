@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     title: "Backfill",
-    text: "The trench is backfilled and compacted in layers, with warning tape buried above the bank.",
+    text: "Once the concrete sets, the wood forms come out. Then the trench is backfilled and compacted in layers, with warning tape above the bank.",
   },
   {
     title: "Restoration",
@@ -42,8 +42,8 @@ const FORMS = [0.41, 0.435];
 const TRUCK_IN = [0.465, 0.5];
 const POUR = [0.505, 0.625];
 const TRUCK_OUT = [0.635, 0.67];
-const STRIP = [0.655, 0.68];
-const FILL = [0.69, 0.84];
+const STRIP = [0.665, 0.71]; // forms are pulled once the concrete has set
+const FILL = [0.725, 0.84];
 const BASE = [0.86, 0.895];
 const PAVE = [0.9, 0.94];
 
@@ -123,8 +123,10 @@ function setup(n) {
     show(n.longBars, part(rebar, [0.6, 1]));
     show(n.rebarLabel, Math.min(part(p, [0.375, 0.385]), 1 - part(p, [0.412, 0.42])));
     show(n.height, Math.min(part(p, [0.205, 0.215]), 1 - part(p, [0.455, 0.47])));
-    const forms = Math.min(part(p, FORMS), 1 - part(p, STRIP));
-    show(n.forms, forms);
+    const strip = part(p, STRIP);
+    move(n.forms, 0, -430 * strip * strip);
+    show(n.forms, Math.min(part(p, FORMS), 1 - part(strip, [0.8, 1])));
+    show(n.stripped, Math.min(part(p, [0.685, 0.697]), 1 - part(p, [0.715, 0.725])));
     show(n.crew, Math.min(part(p, [0.225, 0.245]), 1 - part(p, [0.455, 0.47])));
     show(n.inspected, Math.min(part(p, [0.42, 0.435]), 1 - part(p, [0.465, 0.48])));
 
@@ -147,7 +149,7 @@ function setup(n) {
     rise(n.soil, BOTTOM, fill > 0 ? soil : BOTTOM);
     show(n.seam0, lifts > 0.6 ? 1 : 0);
     show(n.seam1, lifts > 1.6 ? 1 : 0);
-    show(n.tape, part(lifts, [1.75, 1.95]));
+    show(n.tape, part(lifts, [1.97, 2.04]));
 
     // 5. base and asphalt
     const base = part(p, BASE);
@@ -268,10 +270,14 @@ export default function DuctbankAnimation() {
             <Label x={CX} y={296} w={120}>Rebar cage</Label>
           </g>
 
+          <g ref={set("stripped")} opacity="0">
+            <Label x={CX} y={296} w={158}>Forms removed</Label>
+          </g>
+
           <g ref={set("tape")} opacity="0">
-            <path d={`M${LEFT + 14} 262 H${RIGHT - 14}`} stroke="#e2352b" strokeWidth="7" />
-            <path d={`M${LEFT + 20} 262 H${RIGHT - 20}`} stroke="#fff" strokeWidth="2" strokeDasharray="22 12" />
-            <Label x={CX} y={300} w={134}>Warning tape</Label>
+            <path d={`M${LEFT + 14} 278 H${RIGHT - 14}`} stroke="#e2352b" strokeWidth="7" />
+            <path d={`M${LEFT + 20} 278 H${RIGHT - 20}`} stroke="#fff" strokeWidth="2" strokeDasharray="22 12" />
+            <Label x={CX} y={305} w={134}>Warning tape</Label>
           </g>
           <rect ref={set("asphalt")} x={LEFT} y="206" width={RIGHT - LEFT} height="0" fill="#434448" />
           <rect ref={set("line")} x={CX - 9} y={GROUND - 3} width="18" height="4" fill="#f3c33c" opacity="0" />
