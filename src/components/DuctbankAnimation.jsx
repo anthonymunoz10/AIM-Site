@@ -11,7 +11,7 @@ import { part, show } from "../lib/scene.js";
 const STEPS = [
   {
     title: "Trench",
-    text: "Existing utilities are located first. Then the trench is dug to plan depth, and a trench box goes in to protect the crew. It stands about 2 feet above the trench.",
+    text: "Existing utilities are located first. Then the trench is dug to plan depth, and a trench box protects the crew. It reaches the bottom and stands about 2 feet above the trench.",
   },
   {
     title: "Conduit",
@@ -56,7 +56,7 @@ const BOTTOM = 565;
 const TOP = 332; // top of the concrete
 const SUBGRADE = 232; // underside of the road base
 const R6 = 23;
-const BOX_TOP = 134; // the trench box stands about 2 ft above the road
+const BOX_TOP = 134; // the trench box runs from the trench bottom to about 2 ft above the road
 const COLS = [CX - 62, CX, CX + 62];
 const LAYERS = [
   { y: 521, r: R6 },
@@ -100,10 +100,14 @@ function setup(n) {
     n.spoil.setAttribute("transform", `translate(330 ${GROUND}) scale(${0.25 + 0.75 * dig})`);
     show(n.spoil, Math.min(dig * 8, 1 - part(p, FILL)));
 
-    // trench box drops in, then comes out ahead of the backfill
+    // trench box drops in and sits on the bottom, then rises with the backfill
     const box = part(p, BOX);
     const fill = part(p, FILL);
-    move(n.box, 0, lerp(-330, 0, ease(box)) - 200 * fill);
+    const lifts = fill * 3;
+    const lift = Math.min(2, Math.floor(lifts));
+    const tops = [BOTTOM, TOP - 6, 282, SUBGRADE];
+    const soil = fill >= 1 ? SUBGRADE : lerp(tops[lift], tops[lift + 1], part(lifts - lift, [0, 0.55]));
+    move(n.box, 0, lerp(-430, 0, ease(box)) - (BOTTOM - soil));
     show(n.box, Math.min(box * 4, 1 - part(fill, [0.55, 0.8])));
 
     // 2. conduit, one row at a time, each on its spacer
@@ -140,11 +144,6 @@ function setup(n) {
     n.stream.setAttribute("d", `M704 124 C710 136 712 160 712 ${Math.max(180, level)}`);
 
     // 4. backfill in three lifts, tape above the bank
-    const lifts = fill * 3;
-    const lift = Math.min(2, Math.floor(lifts));
-    const tops = [BOTTOM, TOP - 6, 282, SUBGRADE];
-    const t = part(lifts - lift, [0, 0.55]);
-    const soil = fill >= 1 ? SUBGRADE : lerp(tops[lift], tops[lift + 1], t);
     rise(n.soil, BOTTOM, fill > 0 ? soil : BOTTOM);
     show(n.seam0, lifts > 0.6 ? 1 : 0);
     show(n.seam1, lifts > 1.6 ? 1 : 0);
@@ -242,8 +241,8 @@ export default function DuctbankAnimation() {
           {/* trench box: plates against the walls, spreader bar behind the conduit */}
           <g ref={set("box")} opacity="0">
               <rect x="487" y="204" width="266" height="13" rx="4" fill="#8b9299" />
-              <rect x="477" y={BOX_TOP} width="12" height={430 - BOX_TOP} rx="2" fill="#b9c0c6" />
-              <rect x="751" y={BOX_TOP} width="12" height={430 - BOX_TOP} rx="2" fill="#b9c0c6" />
+              <rect x="477" y={BOX_TOP} width="12" height={BOTTOM - BOX_TOP} rx="2" fill="#b9c0c6" />
+              <rect x="751" y={BOX_TOP} width="12" height={BOTTOM - BOX_TOP} rx="2" fill="#b9c0c6" />
           </g>
 
           <g ref={set("forms")} fill="#c79a5b" opacity="0">
