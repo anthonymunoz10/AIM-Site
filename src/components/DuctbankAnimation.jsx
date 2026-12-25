@@ -11,11 +11,11 @@ import { part, show } from "../lib/scene.js";
 const STEPS = [
   {
     title: "Trench",
-    text: "Existing utilities are located first. Then the trench is dug to the depth on the plans, with a trench box to protect the crew.",
+    text: "Existing utilities are located first. Then the trench is dug to plan depth, and a trench box goes in to protect the crew. It stands about 2 feet above the trench.",
   },
   {
     title: "Conduit",
-    text: "Conduit is set in rows on spacers, so concrete can flow around every pipe. The bank is inspected before the pour.",
+    text: "Conduit is set in rows on spacers, so concrete can flow around every pipe. Larger banks get rebar. Wood forms go up, and the bank is inspected before the pour.",
   },
   {
     title: "Concrete",
@@ -36,7 +36,8 @@ const STOPS = [0.14, 0.44, 0.57, 0.78, 1];
 
 const DIG = [0.02, 0.165];
 const BOX = [0.18, 0.215];
-const ROWS = [0.23, 0.41];
+const ROWS = [0.23, 0.365];
+const REBAR = [0.365, 0.4];
 const FORMS = [0.41, 0.435];
 const TRUCK_IN = [0.465, 0.5];
 const POUR = [0.505, 0.625];
@@ -55,6 +56,7 @@ const BOTTOM = 565;
 const TOP = 332; // top of the concrete
 const SUBGRADE = 232; // underside of the road base
 const R6 = 23;
+const BOX_TOP = 134; // the trench box stands about 2 ft above the road
 const COLS = [CX - 62, CX, CX + 62];
 const LAYERS = [
   { y: 521, r: R6 },
@@ -62,6 +64,13 @@ const LAYERS = [
   { y: 405, r: R6 },
   { y: 361, r: 9 },
 ];
+
+// rebar cage around the conduit: one tie, with the long bars seen end-on
+const CAGE = { x: 522, y: 341, width: 196, height: 216 };
+const BARS = [
+  ...[0, 1 / 3, 2 / 3, 1].flatMap((t) => [[t, 0], [t, 1]]),
+  ...[1 / 4, 1 / 2, 3 / 4].flatMap((t) => [[0, t], [1, t]]),
+].map(([a, b]) => [CAGE.x + a * CAGE.width, CAGE.y + b * CAGE.height]);
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => 1 - (1 - t) ** 3;
@@ -104,6 +113,12 @@ function setup(n) {
       move(n[`row${i}`], 0, lerp(-430, 0, ease(t)));
       show(n[`row${i}`], Math.min(1, t * 5));
     });
+    const rebar = part(p, REBAR);
+    n.tie.setAttribute("stroke-dashoffset", 100 * (1 - part(rebar, [0, 0.7])));
+    show(n.tie, rebar > 0 ? 1 : 0);
+    show(n.longBars, part(rebar, [0.6, 1]));
+    show(n.rebarLabel, Math.min(part(p, [0.375, 0.385]), 1 - part(p, [0.412, 0.42])));
+    show(n.height, Math.min(part(p, [0.205, 0.215]), 1 - part(p, [0.455, 0.47])));
     const forms = Math.min(part(p, FORMS), 1 - part(p, STRIP));
     show(n.forms, forms);
     show(n.crew, Math.min(part(p, [0.225, 0.245]), 1 - part(p, [0.455, 0.47])));
@@ -122,7 +137,7 @@ function setup(n) {
     n.drum.setAttribute("stroke-dashoffset", -p * 900);
     const pouring = pour > 0 && pour < 1;
     show(n.stream, pouring ? 1 : 0);
-    n.stream.setAttribute("d", `M704 152 C712 162 716 180 716 ${Math.max(200, level)}`);
+    n.stream.setAttribute("d", `M704 124 C710 136 712 160 712 ${Math.max(180, level)}`);
 
     // 4. backfill in three lifts, tape above the bank
     const lifts = fill * 3;
@@ -227,8 +242,8 @@ export default function DuctbankAnimation() {
           {/* trench box: plates against the walls, spreader bar behind the conduit */}
           <g ref={set("box")} opacity="0">
               <rect x="487" y="204" width="266" height="13" rx="4" fill="#8b9299" />
-              <rect x="477" y="168" width="12" height="262" rx="2" fill="#b9c0c6" />
-              <rect x="751" y="168" width="12" height="262" rx="2" fill="#b9c0c6" />
+              <rect x="477" y={BOX_TOP} width="12" height={430 - BOX_TOP} rx="2" fill="#b9c0c6" />
+              <rect x="751" y={BOX_TOP} width="12" height={430 - BOX_TOP} rx="2" fill="#b9c0c6" />
           </g>
 
           <g ref={set("forms")} fill="#c79a5b" opacity="0">
@@ -241,6 +256,18 @@ export default function DuctbankAnimation() {
           {LAYERS.map((l, i) => (
             <Row key={l.y} {...l} refFn={set(`row${i}`)} />
           ))}
+
+          <g fill="none" stroke="#e8b48a">
+            <rect ref={set("tie")} {...CAGE} rx="7" strokeWidth="4" pathLength="100" strokeDasharray="100" strokeDashoffset="100" opacity="0" />
+          </g>
+          <g ref={set("longBars")} fill="#e8b48a" stroke="#4a2a18" strokeWidth="2" opacity="0">
+            {BARS.map(([x, y]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="6.5" />
+            ))}
+          </g>
+          <g ref={set("rebarLabel")} opacity="0">
+            <Label x={CX} y={296} w={120}>Rebar cage</Label>
+          </g>
 
           <g ref={set("tape")} opacity="0">
             <path d={`M${LEFT + 14} 262 H${RIGHT - 14}`} stroke="#e2352b" strokeWidth="7" />
@@ -277,6 +304,12 @@ export default function DuctbankAnimation() {
             </g>
           </g>
 
+          {/* how far the trench box stands above the road */}
+          <g ref={set("height")} opacity="0">
+            <path d={`M456 ${BOX_TOP + 1} H470 M456 ${GROUND - 1} H470 M463 ${BOX_TOP + 1} V${GROUND - 1}`} fill="none" stroke="#F08A00" strokeWidth="3" />
+            <Label x={424} y={(BOX_TOP + GROUND) / 2} w={58}>2 ft</Label>
+          </g>
+
           {/* crew member checking the conduit */}
           <g ref={set("crew")} transform={`translate(828 ${GROUND})`} opacity="0">
             <g transform="scale(-1.15 1.15)">
@@ -290,13 +323,13 @@ export default function DuctbankAnimation() {
             </g>
           </g>
           <g ref={set("inspected")} opacity="0">
-            <Label x={CX} y={140} w={244}>Inspected before the pour</Label>
+            <Label x={CX} y={106} w={244}>Inspected before the pour</Label>
           </g>
 
           {/* concrete truck, backed up to the trench */}
           <g ref={set("truck")} opacity="0">
-            <path d="M862 96 L704 146" stroke="#9aa1a7" strokeWidth="15" strokeLinecap="round" />
-            <path d="M862 92 L706 141" stroke="#c9ced2" strokeWidth="5" strokeLinecap="round" />
+            <path d="M862 82 L704 118" stroke="#9aa1a7" strokeWidth="15" strokeLinecap="round" />
+            <path d="M862 78 L706 113" stroke="#c9ced2" strokeWidth="5" strokeLinecap="round" />
             <rect x="862" y="146" width="292" height="13" rx="3" fill="#2d2c2a" />
             <path d="M872 146 L888 92 M1052 146 V104" stroke="#2d2c2a" strokeWidth="9" />
             <g transform="rotate(-7 962 96)">
@@ -304,7 +337,7 @@ export default function DuctbankAnimation() {
               <path ref={set("drum")} d="M888 104 L1046 82" stroke="#b9b4a6" strokeWidth="54" strokeDasharray="10 34" opacity="0.7" />
               <path d="M866 82 L908 52 H1012 L1058 78" fill="none" stroke="rgba(0,0,0,0.14)" strokeWidth="3" />
             </g>
-            <path d="M846 74 H878 L868 106 H856 Z" fill="#9aa1a7" />
+            <path d="M846 62 H878 L868 94 H856 Z" fill="#9aa1a7" />
             <path d="M1080 150 V72 Q1080 64 1088 64 H1122 Q1130 64 1134 72 L1148 104 Q1156 106 1156 114 V150 Z" fill="#dcd8ce" />
             <path d="M1102 74 H1121 L1135 104 H1102 Z" fill="#26323b" />
             <g fill="#1b1b1a" stroke="#6b6964" strokeWidth="6">
