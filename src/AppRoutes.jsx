@@ -3,7 +3,7 @@
 // The site's routes, shared by the browser app (App.jsx) and the build-time
 // prerender (entry-server.jsx), so every page also ships as plain HTML.
 import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
 import Home from "./pages/Home.jsx";
@@ -18,7 +18,9 @@ import DeleteAccount from "./pages/DeleteAccount.jsx";
 import SmsOptIn from "./pages/SmsOptIn.jsx";
 import Residential from "./pages/Residential.jsx";
 import ServicePage from "./pages/ServicePage.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import { SERVICE_PAGES } from "./data/servicePages.js";
+import { PROJECTS, projectPath } from "./data/projects.js";
 
 function Page({ children }) {
   return (
@@ -32,6 +34,13 @@ function Page({ children }) {
       {children}
     </motion.div>
   );
+}
+
+// old /project?id=... links (Netlify redirects these first; see public/_redirects)
+function OldProjectLink() {
+  const [params] = useSearchParams();
+  const project = PROJECTS.find((p) => p.id === params.get("id"));
+  return <Navigate to={project ? projectPath(project) : "/projects"} replace />;
 }
 
 export default function AppRoutes({ location }) {
@@ -87,11 +96,7 @@ export default function AppRoutes({ location }) {
       />
       <Route
         path="/project"
-        element={
-          <Page>
-            <Project />
-          </Page>
-        }
+        element={<OldProjectLink />}
       />
       <Route
         path="/contact"
@@ -171,7 +176,14 @@ export default function AppRoutes({ location }) {
           }
         />
       ))}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="*"
+        element={
+          <Page>
+            <NotFound />
+          </Page>
+        }
+      />
     </Routes>
   );
 }
