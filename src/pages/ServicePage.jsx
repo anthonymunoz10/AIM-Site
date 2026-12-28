@@ -9,6 +9,7 @@ import { useHead } from "@unhead/react";
 import { useLocation, Link } from "react-router-dom";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
 import { SERVICE_PAGES, getServicePage } from "../data/servicePages.js";
+import { AREA_PAGES, getAreaPage } from "../data/areaPages.js";
 import { LICENSES } from "../data/licenses.js";
 import { PROJECTS, projectPath } from "../data/projects.js";
 import { thumb } from "../lib/img.js";
@@ -82,13 +83,15 @@ function structuredData(page) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: page.nav,
-      serviceType: page.nav,
+      name: page.county ? page.title : page.nav,
+      serviceType: page.county ? "Underground utility construction" : page.nav,
       description: page.metaDescription,
       url,
       provider: { "@id": SITE + "/#business" },
       areaServed:
-        page.group === "interiors"
+        page.county
+          ? { "@type": "AdministrativeArea", name: `${page.county}, FL` }
+          : page.group === "interiors"
           ? ["South Florida"]
           : page.side === "commercial"
             ? ["Florida"]
@@ -117,7 +120,7 @@ function structuredData(page) {
 
 export default function ServicePage() {
   const { pathname } = useLocation();
-  const page = getServicePage(pathname.replace(/\/$/, ""));
+  const page = (getServicePage(pathname.replace(/\/$/, "")) || getAreaPage(pathname.replace(/\/$/, "")));
   const canonical = page ? SITE + page.path : SITE + "/";
 
   useHead({
@@ -151,7 +154,9 @@ export default function ServicePage() {
     .map((id) => PROJECTS.find((pr) => pr.id === id))
     .filter(Boolean);
   // related services: same group (underground / interiors) on commercial, same side on residential
-  const siblings = SERVICE_PAGES.filter(
+  // county pages link to the underground services instead of repeating a service list
+  const underground = SERVICE_PAGES.filter((p) => p.group === "underground");
+  const siblings = page.county ? AREA_PAGES.filter((p) => p.slug !== page.slug) : SERVICE_PAGES.filter(
     (p) => p.side === page.side && (page.group ? p.group === page.group : true) && p.slug !== page.slug
   );
   const cta = residential
@@ -246,7 +251,19 @@ export default function ServicePage() {
             <div className="md:col-span-7">
               <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--ink)]">What we do</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {page.bullets.map((b) => (
+                {page.county &&
+                  underground.map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        to={s.path}
+                        className="flex h-full items-center justify-between gap-3 rounded-2xl border border-black/10 px-4 py-3 font-bold text-[var(--ink)] transition hover:border-[var(--brand-orange)]"
+                      >
+                        {s.nav}
+                        <span aria-hidden="true" className="text-[var(--brand-orange)]">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                {(page.bullets || []).map((b) => (
                   <li
                     key={b}
                     className="rounded-2xl border border-black/10 px-4 py-3 font-bold text-[var(--ink)]"
@@ -287,7 +304,8 @@ export default function ServicePage() {
         {projects.length > 0 && (
           <FloatSection tone="light">
             <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--ink)]">
-              Recent <span className="text-[var(--brand-orange)]">projects</span>
+              {page.county ? `${page.county} ` : "Recent "}
+              <span className="text-[var(--brand-orange)]">projects</span>
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((pr) => (
@@ -366,7 +384,7 @@ export default function ServicePage() {
             </div>
             <div className="md:col-span-5">
               <div className="text-xs uppercase tracking-[0.22em] font-bold text-white/55">
-                Related services
+                {page.county ? "Other areas we serve" : "Related services"}
               </div>
               <ul className="mt-3 grid gap-2">
                 {siblings.map((s) => (

@@ -20,6 +20,7 @@ import Residential from "./pages/Residential.jsx";
 import ServicePage from "./pages/ServicePage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { SERVICE_PAGES } from "./data/servicePages.js";
+import { AREA_PAGES } from "./data/areaPages.js";
 import { PROJECTS, projectPath } from "./data/projects.js";
 
 function Page({ children }) {
@@ -165,7 +166,7 @@ export default function AppRoutes({ location }) {
         path="/sms-opt-in.html"
         element={<Navigate to="/sms-opt-in" replace />}
       />
-      {SERVICE_PAGES.map((sp) => (
+      {[...SERVICE_PAGES, ...AREA_PAGES].map((sp) => (
         <Route
           key={sp.path}
           path={sp.path}

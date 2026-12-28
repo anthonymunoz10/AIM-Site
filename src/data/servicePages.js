@@ -40,7 +40,7 @@ export const SERVICE_PAGES = [
       "Water main, force main and sewer crossings",
       "Electrical and telecom conduit",
       "Road, driveway and right-of-way crossings",
-      "Our own Vermeer drills: 23×30, 24×40, 80×100 and 250×300",
+      "Our own directional drills, including a Vermeer 80×100",
       "Vacuum truck, excavators, loaders and support equipment",
     ],
     why: [
@@ -52,7 +52,7 @@ export const SERVICE_PAGES = [
     faqs: [
       {
         q: "What bore sizes can AIM drill?",
-        a: "We bore from 2″ up to 24″ with our own fleet of Vermeer directional drills (23×30, 24×40, 80×100 and 250×300).",
+        a: "We bore from 2″ up to 24″ with our own directional drills, including a Vermeer 80×100.",
       },
       {
         q: "Where does AIM do directional drilling?",
