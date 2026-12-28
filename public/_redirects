@@ -13,6 +13,22 @@ https://aim-website.netlify.app/* https://aimconstructionmgt.com/:splat 301!
 /terms.html       /terms       301
 /sms-opt-in.html  /sms-opt-in  301
 
-# SPA fallback (CRITICAL)
-# Serve index.html for all routes so React Router works
-/* /index.html 200
+# Old project addresses -> clean addresses (permanent)
+/project id=port-everglades-2025 /projects/port-everglades-36-inch-drainage 301
+/project id=virginia-key-phase3 /projects/virginia-key-wwtp-ductbank-phase-3 301
+/project id=fpl-pga-center-phase2 /projects/fpl-pga-office-center-phase-2 301
+/project id=gator-blvd-project /projects/gator-blvd-belle-glade 301
+/project id=virginia-key-2024 /projects/virginia-key-wwtp-ductbank 301
+/project id=miami-beach-ductbank /projects/miami-beach-ductbank 301
+/project id=miami-shores-force-main /projects/miami-shores-14-inch-force-main 301
+/project id=ft-lauderdale-police /projects/fort-lauderdale-police-ductbank 301
+/project id=port-of-miami /projects/port-of-miami-ductbank 301
+/project id=fpl-turkey-point /projects/fpl-turkey-point-ductbank 301
+/project id=team-fishel-fpl /projects/team-fishel-fpl-ductbank 301
+/project id=savannah-fiber /projects/savannah-20000-ft-fiber-bore 301
+/project /projects 301
+/project.html /projects 301
+
+# Every page is a real file (scripts/prerender.mjs), so anything else gets 404.html
+# with a 404 status. Don't add a catch-all to index.html: it makes wrong addresses
+# look like real pages to search engines.

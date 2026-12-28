@@ -610,23 +610,24 @@ function CulturePush() {
 
 export default function About() {
   useHead({
-    title: "Who We Are | AIM Construction Management",
+    title: "About AIM Construction Management | Miami Lakes, FL",
     meta: [
       {
         name: "description",
         content:
-          "Learn about AIM Construction Management—licensed underground utility and general contractor delivering safety-first operations, clean restoration, and dependable execution.",
+          "Florida-certified underground utility (CUC1226535) and building contractor (CBC1263235) in Miami Lakes: ductbank, directional drilling, water and sewer.",
       },
 
       // Open Graph
-      { property: "og:title", content: "Who We Are | AIM Construction Management" },
+      { property: "og:title", content: "About AIM Construction Management | Miami Lakes, FL" },
       {
         property: "og:description",
         content:
-          "Licensed underground utility and general contractor built on decades of experience—focused on safety-first operations and clean restoration.",
+          "Florida-certified underground utility and building contractor based in Miami Lakes, built on decades of underground utility and electrical experience.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aimconstructionmgt.com/about" },
+      { property: "og:image", content: "https://aimconstructionmgt.com/img/og-aim-v2.jpg" },
     ],
     link: [{ rel: "canonical", href: "https://aimconstructionmgt.com/about" }],
   });

@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useHead } from "@unhead/react";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
-import { PROJECTS } from "../data/projects";
+import { PROJECTS, projectPath } from "../data/projects";
 import { thumb } from "../lib/img.js";
 
 /* ---------------------------------------------
@@ -98,10 +98,10 @@ export default function Projects() {
   const [category, setCategory] = useState("All");
   const [year, setYear] = useState("All");
 
-  const title = "Projects | AIM Construction Management";
+  const title = "Underground Utility Projects in Florida | AIM Construction";
 
   const description =
-    "Explore AIM Construction Management project highlights including underground utility, directional drilling, and restoration work across Florida and beyond.";
+    "Ductbank, force main, drainage and directional drilling projects by AIM Construction Management: Port of Miami, Virginia Key, Port Everglades and more.";
 
   const canonicalUrl = "https://aimconstructionmgt.com/projects";
   const ogImage = "https://aimconstructionmgt.com/img/og-aim-v2.jpg";
@@ -119,6 +119,22 @@ export default function Projects() {
       { property: "og:image", content: ogImage },
     ],
     link: [{ rel: "canonical", href: canonicalUrl }],
+    script: [
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "AIM Construction Management projects",
+          itemListElement: PROJECTS.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `${p.title}, ${p.location}`,
+            url: "https://aimconstructionmgt.com" + projectPath(p),
+          })),
+        }),
+      },
+    ],
   });
 
 
@@ -188,7 +204,7 @@ export default function Projects() {
 
               <FadeIn delay={0.12} className="mt-5">
                 <h1 className="text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.95] font-extrabold tracking-tight text-white">
-                  Projects <span className="text-[var(--brand-orange)]">Gallery</span>
+                  Underground Utility <span className="text-[var(--brand-orange)]">Projects</span>
                 </h1>
               </FadeIn>
 
@@ -296,13 +312,13 @@ export default function Projects() {
               {filtered.map((p) => (
                 <a
                   key={p.id}
-                  href={`/project?id=${p.id}`}
+                  href={projectPath(p)}
                   className="site-card site-card-link group rounded-[22px] overflow-hidden border border-black/10 bg-white block"
                 >
                   <div className="relative h-40 sm:h-48 md:h-56 overflow-hidden">
                     <img
                       src={thumb(p.img)}
-                      alt={p.title}
+                      alt={`${p.title}, ${p.location}`}
                       className="h-full w-full object-cover"
                       loading="lazy"
                       decoding="async"

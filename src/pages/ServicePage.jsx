@@ -10,7 +10,7 @@ import { useLocation, Link } from "react-router-dom";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
 import { SERVICE_PAGES, getServicePage } from "../data/servicePages.js";
 import { LICENSES } from "../data/licenses.js";
-import { PROJECTS } from "../data/projects.js";
+import { PROJECTS, projectPath } from "../data/projects.js";
 import { thumb } from "../lib/img.js";
 import HddAnimation from "../components/HddAnimation";
 import DuctbankAnimation from "../components/DuctbankAnimation";
@@ -293,13 +293,13 @@ export default function ServicePage() {
               {projects.map((pr) => (
                 <a
                   key={pr.id}
-                  href={`/project?id=${pr.id}`}
+                  href={projectPath(pr)}
                   className="site-card site-card-link group block rounded-[22px] overflow-hidden border border-black/10 bg-white hover:border-[var(--brand-orange)]"
                 >
                   <div className="aspect-[16/10] bg-[var(--ink)] overflow-hidden">
                     <img
                       src={thumb(pr.img)}
-                      alt={pr.title}
+                      alt={`${pr.title}, ${pr.location}`}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />

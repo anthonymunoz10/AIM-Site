@@ -106,10 +106,10 @@ function scrollToId(id) {
 ---------------------------------------------- */
 
 export default function Services() {
-  const title = "Commercial Construction: Underground Utilities, Drilling & Interiors | AIM Construction";
+  const title = "Commercial Underground Utilities & Interiors | AIM Construction";
 
   const description =
-    "AIM Construction Management: underground utilities (water, sewer, force main, ductbank, directional drilling 2\u201d\u201324\u201d, restoration) and commercial building & interiors (framing, drywall, ceilings, painting, doors, tenant buildouts) in Florida.";
+    "Directional drilling, ductbank, water, sewer, force main and restoration across Florida, plus commercial framing, drywall and buildouts in South Florida.";
 
   const canonicalUrl = "https://aimconstructionmgt.com/services";
   const ogImage = "https://aimconstructionmgt.com/img/og-aim-v2.jpg";

@@ -384,9 +384,9 @@ function QuoteForm() {
 ---------------------------------------------- */
 
 export default function Residential() {
-  const title = "Home Remodeling, Kitchens, Bathrooms & Roofing | AIM Construction Management";
+  const title = "Home Remodeling in South Florida | AIM Construction";
   const description =
-    "Kitchen, bathroom and home remodeling plus roofing in South Florida. Written estimates, permits handled and every trade coordinated by AIM Construction Management (CBC1263235).";
+    "Kitchen, bathroom and home remodeling plus roofing in South Florida. Written estimates, permits handled, every trade coordinated. License CBC1263235.";
   const canonicalUrl = "https://aimconstructionmgt.com/residential";
 
   useHead({

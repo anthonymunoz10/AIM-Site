@@ -531,16 +531,16 @@ function NetlifyFormDetector() {
 export default function Contact() {
 
 useHead({
-  title: "Contact | AIM Construction Management",
+  title: "Request a Quote | AIM Construction, Miami Lakes, FL",
   meta: [
     {
       name: "description",
       content:
-        "Contact AIM Construction Management for underground utility, directional drilling, and restoration. Share your scope, timeline, and site constraints so we can review your project.",
+        "Send plans or a scope for directional drilling, ductbank, water, sewer or remodeling. Call (305) 331-5759 or use the form. Office in Miami Lakes, FL.",
     },
 
     // Open Graph
-    { property: "og:title", content: "Contact | AIM Construction Management" },
+    { property: "og:title", content: "Request a Quote | AIM Construction, Miami Lakes, FL" },
     {
       property: "og:description",
       content:

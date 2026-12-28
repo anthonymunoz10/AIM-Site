@@ -200,82 +200,60 @@ function Hero() {
 
       <div className="relative z-10 min-h-[100svh] md:min-h-0">
         <Container>
-          {/* MOBILE */}
-          <div className="md:hidden flex min-h-[100svh] flex-col pt-44 pb-24 text-center">
-            <div className="flex flex-col items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.12 }}
-                className="mt-4 inline-flex items-center rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.24em] font-extrabold text-white/75"
-              >
-                Commercial • Residential • Florida-licensed
-              </motion.div>
-            </div>
+          <div className="flex min-h-[100svh] flex-col pt-44 pb-24 text-center md:block md:min-h-0 md:max-w-[720px] md:pt-36 md:pb-28 md:text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.05 }}
+              className="mt-4 inline-flex items-center self-center rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.24em] font-extrabold text-white/75 md:mt-2 md:text-[11px]"
+            >
+              Commercial • Residential • Florida-licensed
+            </motion.div>
 
-            <div className="flex-1" />
+            <div className="flex-1 md:hidden" />
 
-            <div>
-              {/* headline for phones (desktop has the h1 below) */}
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.14 }}
-                className="mb-4 font-['Barlow',sans-serif] text-[clamp(2.4rem,9vw,3.4rem)] leading-[0.95] font-extrabold tracking-tight text-white"
-              >
-                Plan. Build. <span className="text-[var(--brand-orange)]">Deliver.</span>
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="mx-auto max-w-[520px]"
-              >
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08 }}
+              className="font-['Barlow',sans-serif] text-[clamp(2.4rem,9vw,3.4rem)] leading-[0.95] font-extrabold tracking-tight text-white mt-5 md:mt-5 md:text-[clamp(2.6rem,5.2vw,4.5rem)]"
+            >
+              Plan. Build. <span className="text-[var(--brand-orange)]">Deliver.</span>
+            </motion.p>
+
+            {/* what we do and where, in one line: the page's H1 */}
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12 }}
+              className="mx-auto mt-3 mb-5 max-w-[30ch] text-balance text-[1.1rem] leading-tight font-extrabold text-white md:mx-0 md:mt-4 md:mb-0 md:max-w-none md:text-[clamp(1.5rem,2.3vw,2rem)]"
+            >
+              Directional Drilling &amp; Underground Utility Contractor in Miami and South Florida
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.14 }}
+              className="mt-3 hidden max-w-[60ch] text-base font-medium leading-relaxed text-white/75 md:block"
+            >
+              Florida-licensed contractor based in Miami Lakes. Underground utility work for
+              contractors and agencies, and remodeling for homeowners.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.18 }}
+              className="mx-auto w-full max-w-[520px] md:mx-0 md:mt-7 md:max-w-none"
+            >
+              <div className="md:hidden">
                 <PathCards compact />
-              </motion.div>
-            </div>
-          </div>
-
-          {/* DESKTOP */}
-          <div className="hidden md:block pt-36 pb-28">
-            <div className="max-w-[720px] text-left">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
-                className="mt-2 inline-flex items-center rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[11px] uppercase tracking-[0.24em] font-extrabold text-white/75"
-              >
-                Commercial • Residential • Florida-licensed
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.05 }}
-                className="mt-5 text-[clamp(2.6rem,5.2vw,4.5rem)] leading-[0.95] font-extrabold tracking-tight text-white"
-              >
-                Plan. Build. <span className="text-[var(--brand-orange)]">Deliver.</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="mt-4 max-w-[60ch] text-white/75 font-medium text-base leading-relaxed"
-              >
-                Florida-licensed contractor based in Miami Lakes. Underground utility work for
-                contractors and agencies, and remodeling for homeowners.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="mt-7"
-              >
+              </div>
+              <div className="hidden md:block">
                 <PathCards />
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
           </div>
         </Container>
       </div>
@@ -324,7 +302,7 @@ function QuickActions() {
               <a
                 key={x.left}
                 href={x.href}
-                className="group flex items-center justify-between px-5 py-4 border-b border-white/10 md:border-b-0 md:border-r md:border-white/10 last:border-r-0 hover:bg-white/5 transition"
+                className="group flex items-center justify-between md:max-lg:flex-col md:max-lg:items-start md:max-lg:gap-1 px-5 py-4 border-b border-white/10 md:border-b-0 md:border-r md:border-white/10 last:border-r-0 hover:bg-white/5 transition"
               >
                 <span className="text-white/55 font-bold uppercase tracking-[0.18em] text-[11px]">
                   {x.left}
@@ -414,9 +392,9 @@ function HomeContent() {
 
               <div className="mt-8 grid gap-5 sm:grid-cols-3">
                 {[
-                  { img: "/img/thumbs/virginia-key-phase3.webp", tag: "Infrastructure", title: "WWTP Virginia Key – Phase 3", loc: "Virginia Key, FL", href: "/project?id=virginia-key-phase3" },
-                  { img: "/img/thumbs/miami-beach-ductbank.webp", tag: "Infrastructure", title: "Miami Beach Ductbank", loc: "Miami Beach, FL", href: "/project?id=miami-beach-ductbank" },
-                  { img: "/img/thumbs/port-of-miami.webp", tag: "Infrastructure", title: "Port of Miami Ductbank", loc: "Miami, FL", href: "/project?id=port-of-miami" },
+                  { img: "/img/thumbs/virginia-key-phase3.webp", tag: "Infrastructure", title: "WWTP Virginia Key – Phase 3", loc: "Virginia Key, FL", href: "/projects/virginia-key-wwtp-ductbank-phase-3" },
+                  { img: "/img/thumbs/miami-beach-ductbank.webp", tag: "Infrastructure", title: "Miami Beach Ductbank", loc: "Miami Beach, FL", href: "/projects/miami-beach-ductbank" },
+                  { img: "/img/thumbs/port-of-miami.webp", tag: "Infrastructure", title: "Port of Miami Ductbank", loc: "Miami, FL", href: "/projects/port-of-miami-ductbank" },
                 ].map((x) => (
                   <a
                     key={x.title}
@@ -621,16 +599,16 @@ function HomeContent() {
 
 export default function Home() {
   useHead({
-    title: "AIM Construction Management | Underground Utility & Home Remodeling in South Florida",
+    title: "Underground Utility Contractor in Miami, FL | AIM Construction",
     meta: [
       {
         name: "description",
         content:
-          "AIM Construction Management delivers safety-first underground utility, directional drilling (2”–24”), and concrete/asphalt restoration across Florida and beyond.",
+          "Directional drilling, ductbank, water main, sewer and force main in Miami-Dade, Broward, Palm Beach and across Florida. Licensed: CUC1226535, CBC1263235.",
       },
 
       // Open Graph
-      { property: "og:title", content: "AIM Construction Management | Underground Utility & Remodeling" },
+      { property: "og:title", content: "Underground Utility Contractor in Miami, FL | AIM Construction" },
       {
         property: "og:description",
         content:

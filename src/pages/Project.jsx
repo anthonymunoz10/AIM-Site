@@ -1,7 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
-import { PROJECTS } from "../data/projects";
+import { getProject, projectPath } from "../data/projects.js";
+import { SERVICE_PAGES } from "../data/servicePages.js";
+import { thumb } from "../lib/img.js";
+import NotFound from "./NotFound.jsx";
 import { useHead } from "@unhead/react";
 
 /* ---------------------------------------------
@@ -50,17 +54,6 @@ function FadeIn({ children, className = "", delay = 0 }) {
   );
 }
 
-function prettyFromId(id) {
-  return String(id || "")
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (m) => m.toUpperCase());
-}
-
-function getQueryParam(name) {
-  const params = new URLSearchParams(window.location.search);
-  return params.get(name);
-}
-
 function YouTubeEmbed({ id }) {
   if (!id) return null;
 
@@ -82,8 +75,8 @@ function YouTubeEmbed({ id }) {
 }
 
 function VideoSection({ project }) {
-  const hasYoutube = !!project?.youtubeId;
-  const hasMp4 = !!project?.videoSrc;
+  const hasYoutube = !!project.youtubeId;
+  const hasMp4 = !!project.videoSrc;
 
   if (!hasYoutube && !hasMp4) return null;
 
@@ -121,66 +114,6 @@ function VideoSection({ project }) {
   );
 }
 
-
-function _isRemoteUrl(v) {
-  return /^https?:\/\//i.test(String(v || ""));
-}
-
-function isLocalImgPath(v) {
-  return String(v || "").startsWith("/img/");
-}
-
-
-
-/* ---------------------------------------------
-   Auto-gallery helpers
-   - tries base.webp then base.1.webp, base.2.webp...
-   - stops when a number doesn't exist
----------------------------------------------- */
-
-function imageExists(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(true);
-    img.onerror = () => resolve(false);
-    img.src = url;
-  });
-}
-
-async function buildGallery({ basePath, max = 40 }) {
-  const exts = ["webp", "jpg", "jpeg", "png"];
-  const out = [];
-
-  if (!basePath) return out;
-
-  // cover: base.webp / base.jpg / ...
-  for (const ext of exts) {
-    // eslint-disable-next-line no-await-in-loop
-    if (await imageExists(`${basePath}.${ext}`)) {
-      out.push(`${basePath}.${ext}`);
-      break;
-    }
-  }
-
-  // numbered: base.1.webp, base.2.webp...
-  for (let i = 1; i <= max; i++) {
-    let found = false;
-
-    for (const ext of exts) {
-      // eslint-disable-next-line no-await-in-loop
-      if (await imageExists(`${basePath}.${i}.${ext}`)) {
-        out.push(`${basePath}.${i}.${ext}`);
-        found = true;
-        break;
-      }
-    }
-
-    // stop when we don’t find that number in any extension
-    if (!found) break;
-  }
-
-  return out;
-}
 
 /* ---------------------------------------------
    Page shell (same sand + curved shell concept)
@@ -229,103 +162,70 @@ function PageShell({ children }) {
    Main Project Page
 ---------------------------------------------- */
 
+const SITE = "https://aimconstructionmgt.com";
+
+function structuredData(project, url) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.title,
+      description: project.summary,
+      url,
+      image: project.gallery ? project.gallery.map((src) => SITE + src) : project.img,
+      temporalCoverage: project.year.replace(/\s*-\s*/, "/"),
+      contentLocation: { "@type": "Place", name: project.location },
+      creator: { "@id": SITE + "/#business" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Projects", item: SITE + "/projects" },
+        { "@type": "ListItem", position: 3, name: project.title, item: url },
+      ],
+    },
+  ];
+}
+
 export default function Project() {
-  const [projectId, setProjectId] = useState(() => getQueryParam("id"));
-  const [gallery, setGallery] = useState([]);
+  const { slug } = useParams();
+  const project = getProject(slug);
+  return project ? <ProjectDetails project={project} /> : <NotFound />;
+}
+
+function ProjectDetails({ project }) {
   const [lightbox, setLightbox] = useState(null); // { src, alt } | null
+  const gallery = project.gallery || [];
+  const services = SERVICE_PAGES.filter((s) => s.projects?.includes(project.id));
 
-  const project = useMemo(() => {
-    if (!projectId) return null;
-    return PROJECTS.find((p) => p.id === projectId) || null;
-  }, [projectId]);
-
-  const fallbackTitle = projectId ? prettyFromId(projectId) : "Project";
-
-  const title = project?.title || fallbackTitle;
-
-  const description =
-    project?.summary ||
-    "AIM Construction Management delivers safety-first underground utility, directional drilling, and restoration work across Florida and beyond.";
-
-  const ogImageRaw = project?.heroImage || project?.img || "/img/projects-bg.jpg";
-  const ogImage = String(ogImageRaw).startsWith("http")
-    ? ogImageRaw
-    : `https://aimconstructionmgt.com${ogImageRaw}`;
-
-  const canonicalUrl = projectId
-    ? `https://aimconstructionmgt.com/project?id=${encodeURIComponent(projectId)}`
-    : "https://aimconstructionmgt.com/project";
+  const canonicalUrl = SITE + projectPath(project);
+  const title = `${project.seoTitle} | AIM Construction`;
+  const description = `${project.summary} By AIM Construction Management, Miami Lakes, FL.`;
 
   useHead({
-    title: `${title} | AIM Construction Management`,
+    title,
     meta: [
       { name: "description", content: description },
-
-      // Open Graph
-      { property: "og:title", content: `${title} | AIM Construction Management` },
+      { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl },
-      { property: "og:image", content: ogImage },
+      { property: "og:image", content: `${SITE}/img/${project.gallery ? `og-projects/${project.slug}` : "og-aim-v2"}.jpg` },
     ],
     link: [{ rel: "canonical", href: canonicalUrl }],
+    script: structuredData(project, canonicalUrl).map((d) => ({
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(d),
+    })),
   });
 
-
-  useEffect(() => {
-    const onPop = () => setProjectId(getQueryParam("id"));
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-
-
-
-  // Build gallery automatically from your file naming scheme
-  useEffect(() => {
-    let cancelled = false;
-  
-    (async () => {
-      if (!project) {
-        setGallery([]);
-        return;
-      }
-  
-      // manual override wins
-      if (Array.isArray(project.gallery) && project.gallery.length) {
-        setGallery(project.gallery);
-        return;
-      }
-  
-      // If it's a remote "img" (YouTube thumb), DO NOT try numbered iteration.
-      // Only auto-gallery when base is local (/img/...)
-      const derivedBase =
-        project.galleryBase ||
-        (isLocalImgPath(project.img)
-          ? project.img.replace(/\.(webp|png|jpg|jpeg)$/i, "")
-          : "");
-  
-      // Video-only or remote-only: just show 0 photos (or you can show [project.img] if you want)
-      if (!derivedBase) {
-        if (!cancelled) setGallery([]); // or: setGallery(project.img ? [project.img] : []);
-        return;
-      }
-  
-      const imgs = await buildGallery({ basePath: derivedBase, max: 60 });
-  
-      if (!cancelled) {
-        const fallback = project.img && isLocalImgPath(project.img)
-          ? [project.img]
-          : ["/img/hero-poster.webp"];
-  
-        setGallery(imgs.length ? imgs : fallback);
-      }
-    })();
-  
-    return () => {
-      cancelled = true;
-    };
-  }, [project]);
-
+  const facts = [
+    { k: "Location", v: project.location },
+    { k: "Year", v: project.year },
+    { k: "Category", v: project.category },
+  ];
 
   // Lightbox escape + scroll lock
   useEffect(() => {
@@ -345,7 +245,7 @@ export default function Project() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lightbox]);
 
-  const heroImage = project?.heroImage || project?.img || "/img/projects-bg.jpg";
+  const heroImage = project.img;
 
   return (
     <PageShell>
@@ -379,8 +279,8 @@ export default function Project() {
             <div className="max-w-[920px]">
               <FadeIn delay={0.05}>
                 <div className="inline-flex items-center rounded-full border border-white/12 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.24em] font-extrabold text-white/75">
-                  {project?.category || project?.tag || "Project"}
-                  {project?.location ? (
+                  {project.category}
+                  {project.location ? (
                     <span className="ml-3 text-white/50 font-bold">• {project.location}</span>
                   ) : null}
                 </div>
@@ -388,15 +288,17 @@ export default function Project() {
 
               <FadeIn delay={0.12} className="mt-5">
                 <h1 className="text-[clamp(2.2rem,5.2vw,4.2rem)] leading-[0.95] font-extrabold tracking-tight text-white">
-                  {project?.title || fallbackTitle}{" "}
-                  <span className="text-[var(--brand-orange)]">Details</span>
+                  {project.title}
+                  {/* skip the city when the title already says it */}
+                  {!project.title.includes(project.location.split(",")[0]) && (
+                    <span className="text-[var(--brand-orange)]"> {project.location}</span>
+                  )}
                 </h1>
               </FadeIn>
 
               <FadeIn delay={0.18} className="mt-4">
                 <p className="max-w-[70ch] text-white/72 font-semibold leading-relaxed">
-                  {project?.summary ||
-                    "AIM Construction Management delivers safety-first underground utility, directional drilling, and restoration work. This page will be updated with full scope + gallery."}
+                  {project.summary}
                 </p>
               </FadeIn>
 
@@ -423,7 +325,7 @@ export default function Project() {
                 >
                   View Gallery
                 </button>
-                {project?.youtubeId && (
+                {project.youtubeId && (
                 <button
                     type="button"
                     onClick={() => {
@@ -454,11 +356,7 @@ export default function Project() {
               </div>
 
               <div className="mt-4 grid gap-3">
-                {(project?.facts || [
-                  { k: "Category", v: "Underground Infrastructure" },
-                  { k: "Capabilities", v: "Utility • Boring • Restoration" },
-                  { k: "Coverage", v: "Florida + Southeast" },
-                ]).map((f) => (
+                {facts.map((f) => (
                   <div
                     key={f.k}
                     className="rounded-2xl border border-black/10 bg-[var(--sand)]/10 px-4 py-3"
@@ -469,6 +367,18 @@ export default function Project() {
                     <div className="mt-1 font-extrabold text-[var(--ink)]">{f.v}</div>
                   </div>
                 ))}
+                {services.map((sp) => (
+                  <Link
+                    key={sp.slug}
+                    to={sp.path}
+                    className="rounded-2xl border border-black/10 bg-[var(--sand)]/10 px-4 py-3 transition hover:border-[var(--brand-orange)]"
+                  >
+                    <div className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-black/45">
+                      Service
+                    </div>
+                    <div className="mt-1 font-extrabold text-[var(--ink)]">{sp.nav} →</div>
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -478,11 +388,11 @@ export default function Project() {
               </div>
 
               <div className="mt-4 grid gap-3">
-                {(project?.bullets || [
+                {[
                   "Scope clarity and schedule alignment",
                   "Safety-first execution with field discipline",
                   "Clean restoration and closeout-ready finish",
-                ]).map((t) => (
+                ].map((t) => (
                   <div
                     key={t}
                     className="rounded-2xl border border-black/10 bg-white/70 px-4 py-3 font-bold text-[var(--ink)]"
@@ -538,8 +448,8 @@ export default function Project() {
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {(gallery.length ? gallery : ["/img/hero-poster.webp"]).map((src, i) => {
-                const alt = `${project?.title || fallbackTitle} photo ${i + 1}`;
+              {gallery.map((src, i) => {
+                const alt = `${project.title}, ${project.location}, photo ${i + 1} of ${gallery.length}`;
                 return (
                   <button
                     key={src + i}
@@ -549,8 +459,9 @@ export default function Project() {
                     aria-label="Open image"
                   >
                     <img
-                      src={src}
+                      src={thumb(src)}
                       alt={alt}
+                      decoding="async"
                       className="h-64 w-full object-cover group-hover:scale-[1.02] transition duration-500"
                       loading="lazy"
                     />
