@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
 import { getProject, projectPath } from "../data/projects.js";
 import { SERVICE_PAGES } from "../data/servicePages.js";
+import { areaForProject } from "../data/areaPages.js";
 import { thumb } from "../lib/img.js";
 import NotFound from "./NotFound.jsx";
 import { useHead } from "@unhead/react";
@@ -198,7 +199,11 @@ export default function Project() {
 function ProjectDetails({ project }) {
   const [lightbox, setLightbox] = useState(null); // { src, alt } | null
   const gallery = project.gallery || [];
-  const services = SERVICE_PAGES.filter((s) => s.projects?.includes(project.id));
+  const area = areaForProject(project.id);
+  const links = [
+    ...SERVICE_PAGES.filter((s) => s.projects?.includes(project.id)).map((s) => ({ ...s, label: "Service" })),
+    ...(area ? [{ ...area, label: "Area" }] : []),
+  ];
 
   const canonicalUrl = SITE + projectPath(project);
   const title = `${project.seoTitle} | AIM Construction`;
@@ -367,14 +372,14 @@ function ProjectDetails({ project }) {
                     <div className="mt-1 font-extrabold text-[var(--ink)]">{f.v}</div>
                   </div>
                 ))}
-                {services.map((sp) => (
+                {links.map((sp) => (
                   <Link
                     key={sp.slug}
                     to={sp.path}
                     className="rounded-2xl border border-black/10 bg-[var(--sand)]/10 px-4 py-3 transition hover:border-[var(--brand-orange)]"
                   >
                     <div className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-black/45">
-                      Service
+                      {sp.label}
                     </div>
                     <div className="mt-1 font-extrabold text-[var(--ink)]">{sp.nav} →</div>
                   </Link>

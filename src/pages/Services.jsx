@@ -5,6 +5,7 @@ import { useHead } from "@unhead/react";
 import { Link } from "react-router-dom";
 import { MobileMenu, Nav, Footer, Container, HeroBlend } from "../components/SiteChrome";
 import { SERVICE_PAGES } from "../data/servicePages.js";
+import { AREA_PAGES } from "../data/areaPages.js";
 
 /* ---------------------------------------------
    Small primitives (match Home/About/Projects vibe)
@@ -285,6 +286,16 @@ export default function Services() {
                   </Link>
                 ))}
               </div>
+              {g.key === "underground" && (
+                <nav aria-label="Areas we serve" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-sm font-semibold on-page-text">
+                  <span>Areas we serve:</span>
+                  {AREA_PAGES.map((a) => (
+                    <Link key={a.slug} to={a.path} className="font-extrabold text-[var(--brand-orange)] hover:opacity-80">
+                      {a.county} →
+                    </Link>
+                  ))}
+                </nav>
+              )}
               {g.key === "interiors" && (
                 <p className="mt-4 px-1 text-sm font-semibold on-page-text">
                   General contractors: licensing and insurance documents are available for prequalification.{" "}
@@ -438,7 +449,7 @@ export default function Services() {
 
                     <ul className="mt-5 grid gap-3">
                       {[
-                        "Vermeer directional drills: 23×30, 24×40, 80×100, 250×300",
+                        "Directional drills, including a Vermeer 80×100",
                         "Excavators and loaders",
                         "Vacuum truck",
                         "Dump trucks and trailers",

@@ -448,7 +448,7 @@ function HomeContent() {
                   />
 
                   <p className="mt-4 text-black/65 font-semibold max-w-[58ch]">
-                    AIM Construction Management is a licensed general contractor built on decades of underground utility
+                    AIM Construction Management is a licensed building and underground utility contractor built on decades of underground utility
                     and electrical experience. We deliver scope clarity, safety-first operations, and dependable execution.
                   </p>
 

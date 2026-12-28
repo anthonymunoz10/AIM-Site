@@ -16,6 +16,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const { render } = await import(pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href);
 const { SERVICE_PAGES } = await import(pathToFileURL(path.join(root, "src", "data", "servicePages.js")).href);
+const { AREA_PAGES } = await import(pathToFileURL(path.join(root, "src", "data", "areaPages.js")).href);
 const { PROJECTS, projectPath } = await import(pathToFileURL(path.join(root, "src", "data", "projects.js")).href);
 
 const SITE = "https://aimconstructionmgt.com";
@@ -32,6 +33,7 @@ const ROUTES = [
   "/sms-opt-in",
   "/delete-account",
   ...SERVICE_PAGES.map((p) => p.path),
+  ...AREA_PAGES.map((p) => p.path),
   ...PROJECTS.map(projectPath),
 ];
 

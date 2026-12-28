@@ -14,7 +14,7 @@
 
 ## Commercial services
 
-- [Directional drilling (HDD)](https://aimconstructionmgt.com/services/directional-drilling): bores from 2" to 24" with company-owned Vermeer drills
+- [Directional drilling (HDD)](https://aimconstructionmgt.com/services/directional-drilling): bores from 2" to 24" with company-owned directional drills
 - [Water main, sewer and force main](https://aimconstructionmgt.com/services/water-sewer): water main, sanitary sewer, force main, open-cut trenching, manholes and utility structures
 - [Electrical and telecom ductbank](https://aimconstructionmgt.com/services/ductbank): concrete-encased ductbank, conduit, utility structures, cable pulling
 - [Concrete and asphalt restoration](https://aimconstructionmgt.com/services/restoration): restoration after trenching and boring
@@ -36,6 +36,12 @@
 - [Roof replacement and repair](https://aimconstructionmgt.com/residential/roofing)
 - [Home remodeling and additions](https://aimconstructionmgt.com/residential/home-remodeling): whole-home renovations, additions, flooring, painting, drywall
 - [Request a residential estimate](https://aimconstructionmgt.com/residential)
+
+## Areas we serve
+
+- [Miami-Dade County](https://aimconstructionmgt.com/service-areas/miami-dade)
+- [Broward County](https://aimconstructionmgt.com/service-areas/broward)
+- [Palm Beach County](https://aimconstructionmgt.com/service-areas/palm-beach)
 
 ## Projects
 
